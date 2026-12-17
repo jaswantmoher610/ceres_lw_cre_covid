@@ -1,0 +1,14 @@
+# Data files: too large, and downloadable from NASA
+*.nc
+*.hdf
+
+# Generated output (add example figures by hand in docs/)
+ceres_covid_output/
+
+# Python and tool clutter
+__pycache__/
+*.pyc
+.pytest_cache/
+pytest-cache-files-*/
+.ipynb_checkpoints/
+.spyproject/
