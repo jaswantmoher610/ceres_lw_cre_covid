@@ -1,0 +1,25 @@
+name: tests
+
+# Run the tests every time someone pushes code or opens a pull request.
+on: [push, pull_request]
+
+jobs:
+  pytest:
+    # GitHub provides a fresh Linux machine for each run.
+    runs-on: ubuntu-latest
+    steps:
+      # Step 1: download your repository onto that machine.
+      - uses: actions/checkout@v4
+
+      # Step 2: install Python 3.10.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      # Step 3: install the packages the code needs.
+      - name: Install packages
+        run: pip install numpy pandas xarray netcdf4 scipy matplotlib pytest
+
+      # Step 4: run the tests (they use synthetic data, so no CERES file is needed).
+      - name: Run tests
+        run: pytest -v
